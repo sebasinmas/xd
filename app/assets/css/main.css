@@ -2,6 +2,17 @@
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
+  /* Anulamos la animación por defecto del navegador */
+  animation: none;
+  /* Evitamos mezclas de color extrañas */
+  mix-blend-mode: normal;
+  display: block;
 }
+::view-transition-new(root) {
+  z-index: 9999; 
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+@variant dark (&:where(.dark, .dark *));
