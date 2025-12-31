@@ -2,9 +2,13 @@
 const colorMode = useColorMode()
 const IconSize = 30
 
+const emit = defineEmits<{
+  (e: 'navigating', state: boolean): void
+}>()
+
 const toggleDarkCircle = async (event: MouseEvent) => {
   // 1. Verificación de soporte (Si el navegador puede usar la transition api)
-
+  emit('navigating', true)
   const x = event.clientX
   const y = event.clientY
 
@@ -15,7 +19,7 @@ const toggleDarkCircle = async (event: MouseEvent) => {
   )
   if (!document.startViewTransition) {
     colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
-    await nextTick()
+    emit('navigating', false)
     return
   }
   // 2. Iniciamos la transición
@@ -40,19 +44,24 @@ const toggleDarkCircle = async (event: MouseEvent) => {
       },
     )
   })
+
+  transition.finished.then(() => {
+    emit('navigating', false)
+  })
 }
 </script>
 
 <template>
   <button
     type="button"
+    class="group relative flex items-center justify-center w-8 h-8"
     @click="toggleDarkCircle($event)"
   >
     <Icon
       :name="colorMode.value === 'dark' ? 'uil:sun' : 'uil:moon'"
       :size="IconSize"
       class="relative z-10 text-gray-400 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]
-                 group-hover:text-white group-hover:-translate-y-1 group-hover:scale-110 group-active:scale-95"
+                 group-hover:text-white group-hover:scale-110 group-active:scale-95"
     />
   </button>
 </template>

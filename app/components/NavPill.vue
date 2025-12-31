@@ -44,8 +44,8 @@ const routesObject: Record<string, RutaMetaData> = {
         :key="index"
       >
         <CircularLink
-          v-slot="{ isActive, isNavigatingLocal }"
-          class="group relative flex items-center justify-center w-12 h-12"
+          v-slot="{ isActive }"
+          class="group relative flex items-center justify-center w-8 h-8"
           :path="value.path"
           @navigating="(val) => isNavigating = val"
         >
@@ -60,15 +60,16 @@ const routesObject: Record<string, RutaMetaData> = {
               'relative z-10 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]',
               isActive
                 ? 'text-green-400 scale-110 drop-shadow-[0_0_8px_rgba(74,222,128,0.5)]'
-                : (isNavigatingLocal) // <--- AQUÍ ESTÁ EL TRUCO
-                  ? 'text-white -translate-y-1 scale-110' // Estado FORZADO (Congelado)
-                  : 'text-gray-400 group-hover:text-white group-hover:-translate-y-1 group-hover:scale-110', // Estado Normal (Hover CSS)
+                : 'text-gray-400 group-hover:text-white group-hover:scale-110',
             ]"
           />
         </CircularLink>
       </template>
-      <!-- class="group relative flex items-center justify-center w-12 h-12" -->
-      <ToggleColorMode class="group relative flex items-center justify-center w-12 h-12" />
+      <ToggleColorMode
+        :class="['group relative flex items-center justify-center w-8 h-8',
+        ]"
+        @navigating="(val) => isNavigating = val"
+      />
     </nav>
   </Transition>
 </template>

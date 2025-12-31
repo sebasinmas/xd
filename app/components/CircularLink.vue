@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { nextTick } from 'vue' // Importante para asegurar el ciclo de actualización
 import type { RouteLocationRaw } from 'vue-router'
 
 const props = defineProps<{
@@ -9,8 +8,6 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: 'navigating', state: boolean): void
 }>()
-
-const isNavigatingLocal = ref(false)
 
 /**
  * Esto es un reemplazo a $router, en teoría son lo mismo pero useRouter() devuelve el tipo y la firma
@@ -30,12 +27,11 @@ const navigateWithCircleEffect = async (event: MouseEvent) => {
 
   // En el caso de que se sobrevivó al filtro pasamos a true el estado de navegación
   emit('navigating', true)
-  isNavigatingLocal.value = true
+
   // 1. Verificación de soporte (Si el navegador puede usar la transition api)
   if (!document.startViewTransition) {
     router.push(to)
     emit('navigating', false)
-    isNavigatingLocal.value = false
     return
   }
 
@@ -75,7 +71,6 @@ const navigateWithCircleEffect = async (event: MouseEvent) => {
 
   transition.finished.then(() => {
     emit('navigating', false)
-    isNavigatingLocal.value = false
   })
 }
 </script>
@@ -90,7 +85,6 @@ const navigateWithCircleEffect = async (event: MouseEvent) => {
       v-bind="{
         isActive,
         isExactActive,
-        isNavigatingLocal,
       }"
     />
   </NuxtLink>
