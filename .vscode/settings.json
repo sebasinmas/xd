@@ -1,0 +1,13 @@
+{
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "always",
+    "source.fixAll.eslint": "always"
+  },
+  "editor.inlineSuggest.enabled": true,
+  "editor.quickSuggestions": {
+    "strings": "on", // Esto es vital para clases dentro de comillas
+    "other": "on",
+    "comments": "on"
+  },
+  "tailwindCSS.suggestions": true
+}
